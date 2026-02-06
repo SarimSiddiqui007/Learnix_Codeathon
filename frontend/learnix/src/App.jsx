@@ -1,34 +1,24 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
+import Skills from "./pages/Skills";
+import Dashboard from "./pages/Dashboard";
+import Leaderboard from "./pages/Leaderboard";
+import BuildTeam from "./pages/BuildTeam";
 
 function App() {
-  const [skills, setSkills] = useState(null);
-
-  useEffect(() => {
-    fetch("http://localhost:8081/api/learnix/skills")
-      .then((res) => res.json())
-      .then((data) => {
-        console.log("DATA FROM BACKEND:", data);
-        setSkills(data);
-      })
-      .catch((err) => console.error("FETCH ERROR:", err));
-  }, []);
-
   return (
-    <div style={{ padding: "30px", fontFamily: "Arial" }}>
-      <h1>Learnix Dashboard</h1>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/landing" element={<Landing />} />
+        <Route path="/" element={<Login />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
+        <Route path="/build-team" element={<BuildTeam/>} />
 
-      <h3>Skills You Are Learning</h3>
-
-      {skills === null && <p>Loading skills...</p>}
-
-      {skills && (
-        <ul>
-          {skills.map((skill, index) => (
-            <li key={index}>{skill}</li>
-          ))}
-        </ul>
-      )}
-    </div>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
